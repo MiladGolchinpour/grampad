@@ -1,0 +1,27 @@
+[package]
+name = "grampad"
+version = "1.4.0"
+edition = "2021"
+rust-version = "1.92"
+description = "Turns a force-sensing trackpad into a scale, and shows you when a trackpad cannot be one."
+license = "MIT"
+authors = ["Ravi Paribrajak"]
+
+[dependencies]
+eframe = { version = "0.35", default-features = false, features = ["glow", "default_fonts"] }
+png = "0.18"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader",
+  "Win32_UI_Input", "Win32_UI_WindowsAndMessaging", "Win32_Devices_HumanInterfaceDevice",
+  "Win32_Graphics_Gdi", "Win32_Security", "Win32_System_IO",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
